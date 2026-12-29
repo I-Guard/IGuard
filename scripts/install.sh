@@ -10,11 +10,14 @@ fi
 command -v openssl >/dev/null || { echo "openssl is required to generate secrets" >&2; exit 1; }
 
 rand() { openssl rand -hex 32; }
+umask 077
 cp .env.example .env
 chmod 600 .env
 for k in IGUARD_SECRET_KEY IGUARD_WEBHOOK_TOKEN RECOVERY_AGENT_SECRET POSTGRES_PASSWORD GRAFANA_ADMIN_PASSWORD; do
-  sed -i "s|^${k}=.*|${k}=$(rand)|" .env
+  # -i.bak works with both GNU and BSD (macOS) sed
+  sed -i.bak "s|^${k}=.*|${k}=$(rand)|" .env
 done
+rm -f .env.bak
 
 echo "Created .env (mode 600) with freshly generated secrets."
 echo "Grafana admin password is stored in .env (GRAFANA_ADMIN_PASSWORD); it is not printed here."

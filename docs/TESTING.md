@@ -30,5 +30,5 @@ Set `E2E_CHROMIUM_PATH` to use an already-installed Chromium.
 
 ## Not covered
 
-Docker image builds and the full container stack (Prometheus, Loki, Grafana, Alertmanager, Promtail, the recovery
-agent against a real Docker daemon) are exercised by CI only; see DEVELOPMENT_STATUS.md for what has been run.
+CI builds the Docker images but does not start the full container stack; that is a manual check. See
+DEVELOPMENT_STATUS.md for what has been run.

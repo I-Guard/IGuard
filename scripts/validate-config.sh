@@ -8,7 +8,9 @@ if [[ -f .env ]]; then
     v=$(grep -E "^${k}=" .env | head -1 | cut -d= -f2-)
     if [[ -z "$v" ]]; then echo "FAIL  $k is empty in .env"; rc=1; fi
   done
-  perms=$(stat -c %a .env); [[ "$perms" == "600" ]] || echo "WARN  .env permissions are $perms (expected 600)"
+  # GNU stat first, BSD/macOS as fallback
+  perms=$(stat -c %a .env 2>/dev/null || stat -f %Lp .env)
+  [[ "$perms" == "600" ]] || echo "WARN  .env permissions are $perms (expected 600)"
 else
   echo "WARN  no .env found (run scripts/install.sh)"
 fi

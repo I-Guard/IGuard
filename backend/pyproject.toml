@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,7 @@ name = "iguard-backend"
 version = "1.0.0"
 description = "IGuard - iGaming Infrastructure Guardian backend API"
 requires-python = ">=3.12"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
 authors = [{ name = "Matin Alijani", email = "Matin.alijani@gmail.com" }]
 dependencies = [
   "fastapi==0.162.0",

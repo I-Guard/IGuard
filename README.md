@@ -118,7 +118,7 @@ nothing is shown here that was not produced by a real run.
 
 What has and has not been executed in this repository is recorded honestly in
 [docs/DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md). In short: backend, frontend and browser
-end-to-end tests have been run; Docker image builds and the full container stack have **not** been run yet.
+end-to-end tests have been run, and the full container stack has been built and exercised with Docker 29 on macOS (OrbStack).
 
 ## Security
 

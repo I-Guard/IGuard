@@ -145,6 +145,7 @@ services:
     <<: *restart
     environment:
       CONTAINERS: "1"
+      NETWORKS: "1"      # Promtail's Docker discovery lists networks; without it every refresh gets a 403
       POST: "0"
       INFO: "0"
     volumes:
@@ -160,7 +161,6 @@ services:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.path=/prometheus
       - --storage.tsdb.retention.time=15d
-      - --web.enable-lifecycle=false
     volumes:
       - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./monitoring/prometheus/rules:/etc/prometheus/rules:ro
@@ -235,12 +235,13 @@ services:
     deploy: {resources: {limits: {cpus: "0.25", memory: 64M}}}
 
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    image: ghcr.io/google/cadvisor:v0.61.1   # older releases cannot read Docker 29's containerd image store
     <<: *restart
     privileged: true     # cAdvisor needs host cgroup access; exposed to the internal `mon` network only
     devices: ["/dev/kmsg"]
     command: ["--docker_only=true", "--housekeeping_interval=15s", "--store_container_labels=false",
-              "--whitelisted_container_labels=com.docker.compose.service"]
+              "--whitelisted_container_labels=com.docker.compose.service",
+              "--containerd=${CONTAINERD_SOCKET:-/run/containerd/containerd.sock}"]
     volumes:
       - /:/rootfs:ro
       - /var/run:/var/run:ro
